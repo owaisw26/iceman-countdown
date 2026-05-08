@@ -6,9 +6,11 @@
   const HOUR_MS = 3_600_000;
   const MINUTE_MS = 60_000;
   const SECOND_MS = 1_000;
+  const SNOWFALL_COUNT = 72;
   const SNOW_TRAIL_MAX = 90;
   const SNOW_TRAIL_MIN_INTERVAL = 18;
   let intervalId;
+  let snowfallStarted = false;
   let snowTrailStarted = false;
 
   function pad(n) {
@@ -120,7 +122,7 @@
     return Math.random() * (max - min) + min;
   }
 
-  function shouldShowSnowTrail() {
+  function shouldShowSnowMotion() {
     if (!global.document) {
       return false;
     }
@@ -129,10 +131,65 @@
       return true;
     }
 
-    return (
-      !global.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-      global.matchMedia('(pointer: fine)').matches
-    );
+    return !global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function shouldShowSnowTrail() {
+    if (!shouldShowSnowMotion()) {
+      return false;
+    }
+
+    if (!global.matchMedia) {
+      return true;
+    }
+
+    return global.matchMedia('(pointer: fine)').matches;
+  }
+
+  function createSnowfallLayer() {
+    let layer = global.document.querySelector('.snowfall-layer');
+
+    if (!layer) {
+      layer = global.document.createElement('div');
+      layer.className = 'snowfall-layer';
+      layer.setAttribute('aria-hidden', 'true');
+      global.document.body.append(layer);
+    }
+
+    return layer;
+  }
+
+  function createSnowflake() {
+    const flake = global.document.createElement('span');
+    const size = randomInRange(2, 7);
+    const drift = randomInRange(-90, 90);
+    const duration = randomInRange(9, 18);
+    const delay = randomInRange(-18, 0);
+
+    flake.className = 'snowflake';
+    flake.style.setProperty('--snow-left', `${randomInRange(0, 100).toFixed(2)}vw`);
+    flake.style.setProperty('--snow-size', `${size.toFixed(1)}px`);
+    flake.style.setProperty('--snow-drift', `${drift.toFixed(1)}px`);
+    flake.style.setProperty('--snow-duration', `${duration.toFixed(2)}s`);
+    flake.style.setProperty('--snow-delay', `${delay.toFixed(2)}s`);
+    flake.style.setProperty('--snow-opacity', randomInRange(0.35, 0.9).toFixed(2));
+    flake.style.setProperty('--snow-scale', randomInRange(0.7, 1.35).toFixed(2));
+
+    return flake;
+  }
+
+  function startSnowfall() {
+    if (snowfallStarted || !shouldShowSnowMotion()) {
+      return;
+    }
+
+    const layer = createSnowfallLayer();
+
+    snowfallStarted = true;
+
+    while (layer.children.length < SNOWFALL_COUNT) {
+      layer.append(createSnowflake());
+    }
   }
 
   function createSnowTrailLayer() {
@@ -200,6 +257,7 @@
 
   function startCountdown() {
     cloneFrostCorners();
+    startSnowfall();
     startSnowTrail();
     updateDOM();
     intervalId = global.setInterval(updateDOM, SECOND_MS);
@@ -211,6 +269,7 @@
     getRemainingTime,
     updateDOM,
     startCountdown,
+    startSnowfall,
     startSnowTrail
   };
 

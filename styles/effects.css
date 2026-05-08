@@ -77,6 +77,31 @@
   pointer-events: none;
 }
 
+.snowfall-layer {
+  position: fixed;
+  z-index: var(--ice-z-snow);
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10vh;
+  left: var(--snow-left);
+  width: var(--snow-size, var(--ice-snow-min-size));
+  height: var(--snow-size, var(--ice-snow-min-size));
+  border-radius: 50%;
+  background: var(--ice-white);
+  box-shadow:
+    0 0 8px var(--ice-white),
+    0 0 13px var(--ice-border);
+  opacity: var(--snow-opacity);
+  animation:
+    snowfall-drop var(--snow-duration, var(--ice-snowfall-duration-min)) linear infinite;
+  animation-delay: var(--snow-delay);
+}
+
 .snow-particle {
   position: fixed;
   top: var(--snow-y);
@@ -90,6 +115,18 @@
     0 0 14px var(--ice-border);
   opacity: 0;
   animation: snow-trail-fade var(--snow-duration, var(--ice-snow-trail-duration-min)) ease-out forwards;
+}
+
+@keyframes snowfall-drop {
+  0% {
+    transform: translate3d(0, -12vh, 0) scale(var(--snow-scale, 1));
+  }
+
+  100% {
+    transform:
+      translate3d(var(--snow-drift), 112vh, 0)
+      scale(var(--snow-scale, 1));
+  }
 }
 
 @keyframes snow-trail-fade {
@@ -117,6 +154,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .snowfall-layer,
   .snow-trail-layer {
     display: none;
   }

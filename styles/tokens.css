@@ -96,6 +96,9 @@
   --ice-owl-stroke-width: 48px;
   --ice-owl-detail-stroke-width: 42px;
   --ice-owl-opacity: 0.9;
+  --ice-snowfall-count: 72;
+  --ice-snowfall-duration-min: 9s;
+  --ice-snowfall-duration-max: 18s;
   --ice-snow-trail-duration-min: 900ms;
   --ice-snow-trail-duration-max: 1600ms;
 }
