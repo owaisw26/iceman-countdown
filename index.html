@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Countdown to Drake's Iceman - May 15, 2026">
+  <meta property="og:title" content="ICEMAN - Drake">
+  <meta property="og:description" content="Dropping May 15, 2026">
+  <meta name="theme-color" content="#b8e4f9">
+  <title>ICEMAN - Drake</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/typography.css">
+  <link rel="stylesheet" href="styles/effects.css">
+  <link rel="stylesheet" href="styles/timer.css">
+  <link rel="stylesheet" href="styles/badges.css">
+  <script defer src="scripts/countdown.js"></script>
+</head>
+<body>
+  <main class="ice-page">
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <template id="frost-svg">
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 0 L40 0 L0 40 Z" fill="white"/>
+        <path d="M0 0 L70 0 L0 70 Z" fill="white" opacity="0.5"/>
+        <path d="M10 0 L10 60 M0 10 L60 10 M0 0 L40 40 M20 0 L0 20" stroke="white" stroke-width="1.5" opacity="0.6"/>
+        <path d="M30 0 L0 30 M50 0 L0 50" stroke="white" stroke-width="0.8" opacity="0.4"/>
+      </svg>
+    </template>
+
+    <svg class="ovo-owl-mark" viewBox="560 0 960 1130" role="img" aria-label="OVO owl mark">
+      <path class="ovo-owl-mark__line" d="M628 28 696 70c61-29 137-29 197 0l69-42c44 97 54 236 25 311-32 82-108 127-193 127s-161-45-193-127c-29-75-17-214 27-311Z"/>
+      <path class="ovo-owl-mark__line" d="M607 351c37 155 112 267 208 361 48 47 70 94 56 159l-28 143"/>
+      <path class="ovo-owl-mark__line" d="M980 333c253 91 439 344 483 657-122-55-242-128-360-219-146-113-218-225-123-438Z"/>
+      <path class="ovo-owl-mark__line" d="M846 721 950 850l49 170"/>
+      <path class="ovo-owl-mark__line" d="M1110 837l119 125c42 44 119 65 196 49"/>
+      <path class="ovo-owl-mark__detail" d="M590 1101h535"/>
+      <path class="ovo-owl-mark__solid" d="M699 130c-36 0-61 27-61 61 0 34 29 60 65 60 25 0 45-12 57-31l36 123 41-123c12 19 32 31 57 31 36 0 65-26 65-60 0-34-25-61-61-61-20 0-40 1-62 5l-40 139-43-139c-22-4-34-5-54-5Z"/>
+      <circle class="ovo-owl-mark__cutout" cx="701" cy="191" r="29"/>
+      <circle class="ovo-owl-mark__cutout" cx="888" cy="191" r="29"/>
+    </svg>
+
+    <p class="label-small">OVO Sound · Republic Records</p>
+    <h1 class="ice-heading" data-text="ICEMAN">ICEMAN</h1>
+    <p class="label-small album-meta">Drake - Album IX</p>
+
+    <p class="label-small countdown-label">Time left to Iceman</p>
+
+    <div class="timer-wrap" role="timer" aria-label="Countdown to Iceman release">
+      <div class="timer-block">
+        <div class="timer-num" id="t-days">00</div>
+        <div class="timer-unit">Days</div>
+      </div>
+      <span class="timer-sep" aria-hidden="true">:</span>
+      <div class="timer-block">
+        <div class="timer-num" id="t-hrs">00</div>
+        <div class="timer-unit">Hours</div>
+      </div>
+      <span class="timer-sep" aria-hidden="true">:</span>
+      <div class="timer-block">
+        <div class="timer-num" id="t-min">00</div>
+        <div class="timer-unit">Mins</div>
+      </div>
+      <span class="timer-sep" aria-hidden="true">:</span>
+      <div class="timer-block">
+        <div class="timer-num" id="t-sec">00</div>
+        <div class="timer-unit">Secs</div>
+      </div>
+    </div>
+
+    <div class="date-badge">May 15 · 2026</div>
+
+    <noscript>
+      <p class="label-small noscript-fallback">Dropping May 15, 2026</p>
+    </noscript>
+  </main>
+</body>
+</html>
+<!-- /* Phase 5 complete */ -->

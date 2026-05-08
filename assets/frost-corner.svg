@@ -1,0 +1,8 @@
+<!-- Standalone frost corner artwork for the Iceman countdown. -->
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 0 L40 0 L0 40 Z" fill="white"/>
+  <path d="M0 0 L70 0 L0 70 Z" fill="white" opacity="0.5"/>
+  <path d="M10 0 L10 60 M0 10 L60 10 M0 0 L40 40 M20 0 L0 20" stroke="white" stroke-width="1.5" opacity="0.6"/>
+  <path d="M30 0 L0 30 M50 0 L0 50" stroke="white" stroke-width="0.8" opacity="0.4"/>
+</svg>
+<!-- /* Phase 5 complete */ -->

@@ -1,0 +1,61 @@
+/* Font imports and text effects for the Iceman countdown. */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Share+Tech+Mono&display=swap');
+
+.ice-heading {
+  position: relative;
+  z-index: var(--ice-z-content);
+  font-family: var(--font-display);
+  font-size: var(--ice-heading-size);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ice-text-primary);
+  letter-spacing: var(--ice-heading-letter-spacing);
+  text-shadow:
+    var(--ice-heading-shadow-x) var(--ice-heading-shadow-y) 0 var(--ice-shadow),
+    var(--ice-heading-shadow-neg) var(--ice-heading-shadow-neg) 0 var(--ice-border-soft);
+}
+
+.ice-heading::after {
+  position: absolute;
+  z-index: var(--ice-z-ghost);
+  inset: 0;
+  color: var(--ice-ghost);
+  content: attr(data-text);
+  transform: translate(var(--ice-ghost-offset), var(--ice-ghost-offset));
+}
+
+.label-small {
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: var(--ice-label-size);
+  line-height: 1.5;
+  color: var(--ice-text-muted);
+  letter-spacing: var(--ice-label-letter-spacing);
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.timer-unit {
+  font-family: var(--font-mono);
+  font-size: var(--ice-timer-unit-size);
+  line-height: 1.2;
+  color: var(--ice-text-muted);
+  letter-spacing: var(--ice-timer-unit-letter-spacing);
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+@supports (-webkit-text-stroke: 1px black) {
+  .ice-heading {
+    color: transparent;
+    -webkit-text-stroke: var(--stroke-heading) var(--ice-stroke);
+  }
+
+  .ice-heading::after {
+    -webkit-text-stroke: 0;
+  }
+}
+
+/* Phase 3 complete */

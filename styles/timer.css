@@ -1,0 +1,89 @@
+/* Countdown timer layout and digit styles for the Iceman countdown. */
+
+.timer-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--timer-gap);
+  max-width: 100%;
+  margin-top: var(--ice-block-gap);
+}
+
+.timer-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ice-block-gap);
+}
+
+.timer-num {
+  min-width: var(--ice-digit-min-width);
+  padding: var(--ice-digit-padding-block) var(--ice-digit-padding-inline);
+  border: var(--ice-digit-border-width) solid var(--ice-border);
+  border-radius: var(--block-radius);
+  background: var(--ice-surface);
+  font-family: var(--font-display);
+  font-size: var(--ice-timer-digit-size);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ice-text-primary);
+  text-align: center;
+  text-shadow: var(--ice-digit-shadow-offset) var(--ice-digit-shadow-offset) 0 var(--ice-shadow);
+}
+
+.timer-sep {
+  margin-bottom: var(--ice-sep-offset);
+  font-family: var(--font-display);
+  font-size: var(--ice-timer-sep-size);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ice-stroke-muted);
+}
+
+@supports (-webkit-text-stroke: 1px black) {
+  .timer-num {
+    color: transparent;
+    -webkit-text-stroke: var(--stroke-digit) var(--ice-stroke);
+  }
+}
+
+@keyframes ice-tick {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(var(--ice-tick-scale));
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.timer-num.ticked {
+  animation: ice-tick var(--ice-tick-duration) ease-out;
+}
+
+@media (max-width: 480px) {
+  .timer-wrap {
+    gap: var(--ice-timer-gap-mobile);
+  }
+
+  .timer-num {
+    padding-inline: calc(var(--ice-digit-padding-inline) / 2);
+  }
+
+  .timer-sep {
+    margin-bottom: var(--ice-sep-offset-mobile);
+    font-size: var(--ice-timer-sep-size-mobile);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer-num.ticked {
+    animation: none;
+  }
+}
+
+/* Phase 6 complete */

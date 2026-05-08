@@ -1,0 +1,50 @@
+/* Base reset, body rules, and page layout for the Iceman countdown. */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: var(--font-mono);
+  background: var(--ice-bg-mid);
+}
+
+.ice-page {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: var(--ice-page-padding);
+  text-align: center;
+  background: linear-gradient(
+    160deg,
+    var(--ice-bg-mid) 0%,
+    var(--ice-bg-light) 40%,
+    var(--ice-bg-deep) 70%,
+    var(--ice-bg-final) 100%
+  );
+}
+
+.ice-page > :not(.scanlines, .frost-corner, template) {
+  position: relative;
+  z-index: var(--ice-z-content);
+}
+
+@media (max-width: 480px) {
+  .ice-page {
+    padding: var(--ice-page-padding-mobile);
+  }
+}
+
+/* Phase 2 complete */

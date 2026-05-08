@@ -1,0 +1,125 @@
+/* Visual overlays and frost corner placement for the Iceman countdown. */
+
+.ice-page::before {
+  position: absolute;
+  z-index: var(--ice-z-grid);
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      var(--ice-grid-line) 0,
+      var(--ice-grid-line) var(--ice-grid-line-size),
+      transparent var(--ice-grid-line-size),
+      transparent var(--grid-size)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--ice-grid-line) 0,
+      var(--ice-grid-line) var(--ice-grid-line-size),
+      transparent var(--ice-grid-line-size),
+      transparent var(--grid-size)
+    );
+  content: '';
+  pointer-events: none;
+}
+
+.scanlines {
+  position: absolute;
+  z-index: var(--ice-z-scanlines);
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent var(--ice-scanline-clear),
+    var(--ice-scanline) var(--ice-scanline-clear),
+    var(--ice-scanline) var(--scanline-stripe)
+  );
+  pointer-events: none;
+}
+
+.frost-corner {
+  position: absolute;
+  z-index: var(--ice-z-scanlines);
+  width: var(--ice-frost-size);
+  height: var(--ice-frost-size);
+  opacity: var(--frost-opacity);
+  pointer-events: none;
+}
+
+.frost-corner.tl {
+  top: 0;
+  left: 0;
+}
+
+.frost-corner.tr {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.frost-corner.bl {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+
+.frost-corner.br {
+  right: 0;
+  bottom: 0;
+  transform: scale(-1, -1);
+}
+
+.snow-trail-layer {
+  position: fixed;
+  z-index: var(--ice-z-snow);
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snow-particle {
+  position: fixed;
+  top: var(--snow-y);
+  left: var(--snow-x);
+  width: var(--snow-size, var(--ice-snow-min-size));
+  height: var(--snow-size, var(--ice-snow-min-size));
+  border-radius: 50%;
+  background: var(--ice-white);
+  box-shadow:
+    0 0 8px var(--ice-white),
+    0 0 14px var(--ice-border);
+  opacity: 0;
+  animation: snow-trail-fade var(--snow-duration, var(--ice-snow-trail-duration-min)) ease-out forwards;
+}
+
+@keyframes snow-trail-fade {
+  0% {
+    opacity: var(--snow-opacity);
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(
+        calc(-50% + var(--snow-drift)),
+        calc(-50% + var(--snow-fall))
+      )
+      scale(0.2);
+  }
+}
+
+@media (max-width: 480px) {
+  .frost-corner {
+    width: var(--ice-frost-size-mobile);
+    height: var(--ice-frost-size-mobile);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-trail-layer {
+    display: none;
+  }
+}
+
+/* Phase 2 complete */

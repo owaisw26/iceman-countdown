@@ -1,0 +1,69 @@
+/* Badge styling for release metadata on the Iceman countdown. */
+
+.ovo-owl-mark {
+  width: var(--ice-owl-size);
+  height: auto;
+  margin-bottom: var(--ice-owl-gap);
+  color: var(--ice-text-primary);
+  filter:
+    drop-shadow(3px 3px 0 var(--ice-shadow))
+    drop-shadow(0 0 14px var(--ice-border));
+  opacity: var(--ice-owl-opacity);
+}
+
+.ovo-owl-mark__line,
+.ovo-owl-mark__detail {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+.ovo-owl-mark__line {
+  stroke-width: var(--ice-owl-stroke-width);
+}
+
+.ovo-owl-mark__detail {
+  stroke-width: var(--ice-owl-detail-stroke-width);
+}
+
+.ovo-owl-mark__solid {
+  fill: currentColor;
+}
+
+.ovo-owl-mark__cutout {
+  fill: var(--ice-bg-mid);
+}
+
+.date-badge {
+  margin-top: var(--section-gap);
+  padding: var(--ice-badge-padding-block) var(--ice-badge-padding-inline);
+  border: var(--ice-border-width) solid var(--ice-border);
+  border-radius: var(--badge-radius);
+  background: var(--ice-surface-strong);
+  font-family: var(--font-mono);
+  font-size: var(--ice-label-size);
+  line-height: 1.4;
+  color: var(--ice-text-primary);
+  letter-spacing: var(--ice-timer-unit-letter-spacing);
+  text-transform: uppercase;
+}
+
+.album-meta {
+  margin-top: var(--ice-subtitle-gap);
+  letter-spacing: var(--ice-label-alt-letter-spacing);
+}
+
+.countdown-label {
+  margin-top: var(--section-gap);
+}
+
+.noscript-fallback {
+  margin-top: var(--ice-noscript-gap);
+}
+
+.out-now {
+  font-size: var(--ice-out-now-size);
+}
+
+/* Phase 5 complete */

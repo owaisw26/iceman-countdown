@@ -1,0 +1,103 @@
+/* Design token custom properties for the Iceman countdown. */
+
+:root {
+  /* colours */
+  --ice-bg-light: #d6f0ff;
+  --ice-bg-mid: #b8e4f9;
+  --ice-bg-deep: #a8d8f0;
+  --ice-bg-final: #cceeff;
+  --ice-stroke: rgba(30, 100, 180, 0.70);
+  --ice-stroke-muted: rgba(30, 100, 180, 0.40);
+  --ice-text-primary: #1a5e96;
+  --ice-text-muted: #2a7ab5;
+  --ice-surface: rgba(255, 255, 255, 0.18);
+  --ice-surface-strong: rgba(255, 255, 255, 0.30);
+  --ice-border: rgba(150, 210, 255, 0.50);
+  --ice-border-soft: rgba(150, 210, 255, 0.40);
+  --ice-shadow: rgba(255, 255, 255, 0.60);
+  --ice-ghost: rgba(100, 180, 230, 0.25);
+  --ice-grid-line: rgba(255, 255, 255, 0.08);
+  --ice-scanline: rgba(180, 220, 255, 0.10);
+  --ice-white: #ffffff;
+
+  /* typography */
+  --ice-font-display: 'Orbitron', sans-serif;
+  --ice-font-mono: 'Share Tech Mono', monospace;
+  --font-display: var(--ice-font-display);
+  --font-mono: var(--ice-font-mono);
+  --ice-heading-size: clamp(52px, 12vw, 80px);
+  --ice-out-now-size: clamp(36px, 10vw, 64px);
+  --ice-heading-letter-spacing: 0.04em;
+  --ice-label-size: 11px;
+  --ice-label-letter-spacing: 0.35em;
+  --ice-label-alt-letter-spacing: 0.25em;
+  --ice-timer-unit-size: 9px;
+  --ice-timer-unit-letter-spacing: 0.2em;
+  --ice-timer-digit-size: clamp(38px, 9vw, 62px);
+  --ice-timer-sep-size: 40px;
+  --ice-timer-sep-size-mobile: 28px;
+  --ice-owl-size: clamp(96px, 15vw, 142px);
+  --ice-snow-min-size: 4px;
+  --ice-snow-max-size: 10px;
+
+  /* spacing */
+  --ice-page-padding: 24px;
+  --ice-page-padding-mobile: 18px;
+  --ice-timer-gap: 10px;
+  --ice-timer-gap-mobile: 6px;
+  --timer-gap: var(--ice-timer-gap);
+  --ice-section-gap: 2rem;
+  --section-gap: var(--ice-section-gap);
+  --ice-subtitle-gap: 0.4rem;
+  --ice-noscript-gap: 1rem;
+  --ice-owl-gap: 0.85rem;
+  --ice-block-gap: 4px;
+  --ice-digit-padding-block: 6px;
+  --ice-digit-padding-inline: 12px;
+  --ice-digit-min-width: 2ch;
+  --ice-sep-offset: 22px;
+  --ice-sep-offset-mobile: 18px;
+  --ice-badge-padding-block: 6px;
+  --ice-badge-padding-inline: 20px;
+  --ice-badge-radius: 20px;
+  --badge-radius: var(--ice-badge-radius);
+  --ice-block-radius: 8px;
+  --block-radius: var(--ice-block-radius);
+
+  /* effects */
+  --ice-grid-size: 40px;
+  --grid-size: var(--ice-grid-size);
+  --ice-grid-line-size: 1px;
+  --ice-scanline-clear: 3px;
+  --ice-scanline-stripe: 4px;
+  --scanline-stripe: var(--ice-scanline-stripe);
+  --ice-frost-size: 120px;
+  --ice-frost-size-mobile: 80px;
+  --ice-frost-opacity: 0.25;
+  --frost-opacity: var(--ice-frost-opacity);
+  --ice-stroke-heading: 3px;
+  --stroke-heading: var(--ice-stroke-heading);
+  --ice-stroke-digit: 2px;
+  --stroke-digit: var(--ice-stroke-digit);
+  --ice-heading-shadow-x: 4px;
+  --ice-heading-shadow-y: 4px;
+  --ice-heading-shadow-neg: -2px;
+  --ice-ghost-offset: 3px;
+  --ice-digit-shadow-offset: 3px;
+  --ice-border-width: 1px;
+  --ice-digit-border-width: 1.5px;
+  --ice-z-grid: 0;
+  --ice-z-scanlines: 1;
+  --ice-z-content: 2;
+  --ice-z-snow: 3;
+  --ice-z-ghost: -1;
+  --ice-tick-scale: 1.04;
+  --ice-tick-duration: 0.2s;
+  --ice-owl-stroke-width: 48px;
+  --ice-owl-detail-stroke-width: 42px;
+  --ice-owl-opacity: 0.9;
+  --ice-snow-trail-duration-min: 900ms;
+  --ice-snow-trail-duration-max: 1600ms;
+}
+
+/* Phase 1 complete */
