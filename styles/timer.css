@@ -17,7 +17,11 @@
 }
 
 .timer-num {
+  display: grid;
+  width: var(--ice-digit-box-width);
+  height: var(--ice-digit-box-height);
   min-width: var(--ice-digit-min-width);
+  place-items: center;
   padding: var(--ice-digit-padding-block) var(--ice-digit-padding-inline);
   border: var(--ice-digit-border-width) solid var(--ice-border);
   border-radius: var(--block-radius);
@@ -71,6 +75,8 @@
   }
 
   .timer-num {
+    width: var(--ice-digit-box-width-mobile);
+    height: var(--ice-digit-box-height-mobile);
     padding-inline: calc(var(--ice-digit-padding-inline) / 2);
   }
 

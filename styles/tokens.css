@@ -53,6 +53,10 @@
   --ice-noscript-gap: 1rem;
   --ice-owl-gap: 0.85rem;
   --ice-block-gap: 4px;
+  --ice-digit-box-width: clamp(118px, 15vw, 160px);
+  --ice-digit-box-height: clamp(92px, 10vw, 112px);
+  --ice-digit-box-width-mobile: clamp(72px, 21vw, 90px);
+  --ice-digit-box-height-mobile: clamp(66px, 18vw, 78px);
   --ice-digit-padding-block: 6px;
   --ice-digit-padding-inline: 12px;
   --ice-digit-min-width: 2ch;
