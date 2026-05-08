@@ -29,6 +29,7 @@
   --ice-out-now-size: clamp(36px, 10vw, 64px);
   --ice-heading-letter-spacing: 0.04em;
   --ice-label-size: 11px;
+  --ice-album-meta-size: clamp(12px, 1.6vw, 15px);
   --ice-label-letter-spacing: 0.35em;
   --ice-label-alt-letter-spacing: 0.25em;
   --ice-timer-unit-size: 9px;
